@@ -1,0 +1,16 @@
+# app-ads.txt — AdMob envanter doğrulaması (IAB Tech Lab standardı).
+#
+# NE İŞE YARAR. Reklam alıcıları, bir uygulamanın envanterini gerçekten kimin
+# sattığını bu dosyadan doğrular. Dosya yoksa envanter "doğrulanmamış" sayılır;
+# bazı alıcılar doğrulanmamış envantere hiç teklif vermez — yani doğrudan gelir kaybı.
+#
+# NEREYE KONUR. Mağaza kaydındaki GELİŞTİRİCİ WEB SİTESİNİN KÖKÜNE:
+#   https://alanadi.com/app-ads.txt
+# Alt dizin (örn. .../bakir/app-ads.txt) TARANMAZ. GitHub Pages'te proje sayfası
+# kullanıyorsan bu dosya kök alan adında olmadığı için AdMob doğrulaması geçmez;
+# kendi alan adına ya da <kullanici>.github.io kökündeki depoya konmalı.
+#
+# Yayımladıktan sonra AdMob → Uygulamalar → app-ads.txt ekranından taramayı
+# başlat; doğrulama 24 saate kadar sürebilir.
+
+google.com, pub-3823621544804062, DIRECT, f08c47fec0942fa0
