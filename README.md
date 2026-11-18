@@ -16,7 +16,7 @@ adresler tanımlı değilken hukuki bağlantıları hiç çizmez (`src/legal.ts`
 | `terms.html` | Kullanım koşulları / EULA | App Store **EULA**, Play açıklaması, uygulama içi Ayarlar |
 | `delete-data.html` | Veri silme talebi | Play Data safety → **Data deletion URL** |
 | `404.html` | Bulunamadı sayfası | GitHub Pages kendiliğinden kullanır |
-| `app-ads.txt` | AdMob envanter doğrulaması | **Alan adının KÖKÜNDE** olmalı — aşağıya bak |
+| `app-ads.txt` | AdMob envanter doğrulaması | **Alan adının KÖKÜNDE** olmalı — asıl yayın [`store/root-site/`](../root-site/README.md) |
 | `style.css` | Ortak biçem | Beş sayfa da bunu okur |
 | `robots.txt`, `.nojekyll`, `favicon.png`, `icon.png` | Yardımcı dosyalar | — |
 
@@ -54,35 +54,48 @@ cd store/legal && python3 -m http.server 8091
 Sonra `http://localhost:8091` — beş sayfayı da telefon genişliğinde denetle.
 (Tablolar 560 pikselin altında kart düzenine geçer.)
 
-## 2 · GitHub Pages'te yayınla
+## 2 · Yayın — GitHub Pages (AÇIK)
 
-Ayrı bir depo (örn. `bakir-destek`) açıp bu klasörün içeriğini köküne koy:
+Site yayında:
+
+```
+https://simm194512-glitch.github.io/Copper-Tycoon/
+```
+
+| Sayfa | Adres |
+|---|---|
+| Destek / açılış | `https://simm194512-glitch.github.io/Copper-Tycoon/` |
+| Gizlilik | `https://simm194512-glitch.github.io/Copper-Tycoon/privacy.html` |
+| Koşullar | `https://simm194512-glitch.github.io/Copper-Tycoon/terms.html` |
+| Veri silme | `https://simm194512-glitch.github.io/Copper-Tycoon/delete-data.html` |
+
+Buradaki dosyalar **kaynak**; yayındaki kopya ayrı depoda duruyor. Bu klasörde
+bir metin değişirse yayındaki kopyaya da işlenmeli, yoksa ikisi ayrışır:
 
 ```bash
-cd store/legal && git init && git add -A && git commit -m "Bakır İmparatorluğu — hukuki sayfalar"
-git branch -M main && git remote add origin git@github.com:KULLANICI/bakir-destek.git && git push -u origin main
+cd store/legal && git add -A && git commit -m "hukuki sayfalar" && git push
 ```
 
-GitHub → depo → **Settings → Pages → Source: Deploy from a branch → main / (root)**.
-Birkaç dakika sonra adres: `https://KULLANICI.github.io/bakir-destek/`
+(GitHub Pages yayını birkaç dakika sürer; tarayıcıda sert yenile.)
 
-> **`app-ads.txt` uyarısı.** Proje sayfasında dosya `.../bakir-destek/app-ads.txt`
-> adresinde kalır; AdMob yalnız **kök** alan adına bakar
-> (`https://alanadi.com/app-ads.txt`). Doğrulamanın geçmesi için ya kendi alan
-> adını bağla (Settings → Pages → Custom domain) ya da depoyu
-> `KULLANICI.github.io` adıyla aç. Bu dosya olmadan da uygulama yayınlanır,
-> yalnız reklam geliri bir miktar düşer.
+> **`app-ads.txt` buradan doğrulanmaz.** Bu klasördeki kopya
+> `/Copper-Tycoon/app-ads.txt` adresine çıkar, ama AdMob yalnız alan adının
+> **kökünü** tarar: `https://simm194512-glitch.github.io/app-ads.txt`. Kökü
+> `simm194512-glitch.github.io` adlı kullanıcı sitesi deposu sunar; içeriği ve
+> yayın adımları [`store/root-site/`](../root-site/README.md) altında.
 
-## 3 · Adresleri dört yere yaz
+## 3 · Adres nereye yazıldı
 
-Sayfalar yayınlandıktan sonra kök adres (sonda `/` **yok**) `.env.production`a:
+Kök adres **`src/legal.ts` içinde gömülü** — Ayarlar ekranındaki üç düğme
+(gizlilik, koşullar, verimi sil) ortam değişkeni olmadan da çalışır. Siteyi
+başka bir yere taşırsan `.env.production` içindeki değişken kodu ezer:
 
 ```
-EXPO_PUBLIC_LEGAL_BASE=https://KULLANICI.github.io/bakir-destek
+EXPO_PUBLIC_LEGAL_BASE=https://simm194512-glitch.github.io/Copper-Tycoon
 EXPO_PUBLIC_SUPPORT_EMAIL=simm194512@gmail.com
 ```
 
-Aynı adresler ayrıca:
+Konsollara da aynı adresler girilir (tam liste: [`store/METADATA.md`](../METADATA.md)):
 
 - **App Store Connect** → Uygulama Bilgisi: Privacy Policy URL, Support URL, Marketing URL, EULA
 - **Play Console** → Mağaza kaydı: Gizlilik politikası, Web sitesi, E-posta; Data safety → Data deletion URL
@@ -91,7 +104,7 @@ Aynı adresler ayrıca:
 ## 4 · Yayından önce son kontrol
 
 ```bash
-grep -rn "BURAYA_" store/legal            # boş dönmeli
+grep -rn "BURAYA_" store/legal            # boş dönmeli (yer tutucu kalmadı)
 grep -rn "http://" store/legal/*.html     # boş dönmeli (hepsi HTTPS)
 ```
 
