@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakır İmparatorluğu — Ücretsiz indir</title>
+<meta name="description" content="Dedenden bir maden, bir kazma, bir de borç senedi kaldı. Kaz, sat, makineleri kur. App Store ve Google Play'de ücretsiz.">
+<meta property="og:title" content="Dedenden borç kaldı. Bir de kazma.">
+<meta property="og:description" content="Kaz, sat, makineleri kur. App Store ve Google Play'de ücretsiz.">
+<meta property="og:image" content="https://simm194512-glitch.github.io/Copper-Tycoon/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="./favicon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+<style>
+  .play { text-align: center; }
+  .play img { width: 132px; height: 132px; border-radius: 30px; border: 1px solid var(--line); }
+  .play h1 { margin: 18px 0 8px; text-wrap: balance; }
+  .play .sub { font-size: 16px; margin: 0 auto 26px; max-width: 34ch; }
+  .store { display: block; max-width: 360px; margin: 12px auto; padding: 17px 20px; border-radius: 12px;
+    background: #E08A48; color: #1F1712; font-size: 18px; font-weight: 700; text-decoration: none; }
+  .store:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .ios .android, .android-phone .apple { background: none; color: var(--dim); font-size: 15px; font-weight: 400; text-decoration: underline; padding: 10px; }
+  .buttons { display: flex; flex-direction: column; }
+  .android-phone .android { order: -1; }
+</style>
+</head>
+<body>
+<main class="narrow">
+  <div class="play">
+    <img src="./icon.png" alt="Bakır İmparatorluğu simgesi">
+    <h1>Dedenden borç kaldı. Bir de kazma.</h1>
+    <p class="sub">Bakırı kaz, tezgâhta sat, makineleri kur. Kırk yıldır kilitli kapının altına in.</p>
+    <div class="buttons">
+      <a class="store apple" href="https://apps.apple.com/tr/app/copper-tycoon/id6806783529">App Store'dan ücretsiz indir</a>
+      <a class="store android" href="https://play.google.com/store/apps/details?id=com.getwell.coppertycoon2026&amp;hl=tr">Google Play'den ücretsiz indir</a>
+    </div>
+    <p class="sub" style="font-size:13px;margin-top:18px">Oyunda reklam ve isteğe bağlı satın alma var.</p>
+  </div>
+  <footer>
+    <a href="./privacy.html">Gizlilik</a>
+    <a href="./terms.html">Koşullar</a>
+    <a href="./index.html">Destek</a>
+    <br><br>© 2026 GeTWell
+  </footer>
+</main>
+<script>
+  // Telefona uyan mağaza öne geçer; ikisi de her zaman görünür, hiçbir şey ölçülmez.
+  var u = navigator.userAgent;
+  document.body.className = /android/i.test(u) ? 'android-phone' : /iphone|ipad|ipod/i.test(u) ? 'ios' : '';
+</script>
+</body>
+</html>

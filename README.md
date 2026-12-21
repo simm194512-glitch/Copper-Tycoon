@@ -12,6 +12,7 @@ adresler tanımlı değilken hukuki bağlantıları hiç çizmez (`src/legal.ts`
 | Dosya | Ne | Nerede istenir |
 |---|---|---|
 | `index.html` | Açılış + destek + SSS | App Store **Support URL** ve **Marketing URL**, Play **Website** |
+| `oyna.html` | Telefona göre doğru mağazayı öne çıkaran indirme sayfası; ölçüm yok | Instagram profili ve reklam bağlantısı |
 | `privacy.html` | Gizlilik politikası | **İKİ MAĞAZADA DA ZORUNLU** + AdMob + uygulama içi Ayarlar |
 | `terms.html` | Kullanım koşulları / EULA | App Store **EULA**, Play açıklaması, uygulama içi Ayarlar |
 | `delete-data.html` | Veri silme talebi | Play Data safety → **Data deletion URL** |
